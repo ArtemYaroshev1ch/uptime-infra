@@ -3,9 +3,9 @@
 # .pre-commit-config.yaml; pre-commit installs them into its own cache.
 pre-commit==4.7.0
 ansible-core==2.22.0
-ansible-lint==26.11.0
+ansible-lint==26.11.1
 # Molecule runs the playbooks twice in a systemd container to prove
 # idempotence (docs/adr/0004-ansible-idempotence-in-ci.md).
-molecule==26.11.0
+molecule==26.11.1
 molecule-plugins[docker]==26.11.0
 docker==7.2.0
