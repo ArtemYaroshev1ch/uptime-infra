@@ -11,7 +11,10 @@ repository.
 - Installs **exact** package versions (`docker_version` and friends). An
   engine upgrade restarts containers, so it is a reviewed change of these
   variables, never a side effect of `apt upgrade`; `unattended-upgrades`
-  skips these packages too (role `common`).
+  skips these packages too (role `common`). An apt preferences file pins
+  each package's candidate to the same reviewed version, so the common
+  role's `apt upgrade` cannot upgrade Docker and force this role to downgrade
+  it again on every run.
 - `/etc/docker/daemon.json`:
   - `json-file` logs rotated at `10m` x `3` per container, so container logs
     cannot fill the disk;
