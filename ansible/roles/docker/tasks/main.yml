@@ -41,6 +41,17 @@
     signed_by: /etc/apt/keyrings/docker.asc
   register: docker_repo
 
+# The common role upgrades all installed packages. Keep Docker's candidate
+# versions aligned with the reviewed versions below so that apt upgrade does
+# not upgrade the engine and then make this role downgrade it again.
+- name: Pin Docker packages to the reviewed versions
+  ansible.builtin.template:
+    src: uptime-docker.pref.j2
+    dest: /etc/apt/preferences.d/uptime-docker
+    owner: root
+    group: root
+    mode: "0644"
+
 # The cache is refreshed only when the repository was just added: common
 # refreshed it at the start of the run, but without Docker's packages.
 - name: Install Docker Engine and Compose

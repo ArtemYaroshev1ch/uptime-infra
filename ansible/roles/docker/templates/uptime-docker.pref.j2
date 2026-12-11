@@ -1,0 +1,16 @@
+# Managed by Ansible. Docker upgrades are reviewed changes to role variables.
+Package: docker-ce docker-ce-cli
+Pin: version {{ docker_version }}
+Pin-Priority: 1001
+
+Package: containerd.io
+Pin: version {{ docker_containerd_version }}
+Pin-Priority: 1001
+
+Package: docker-compose-plugin
+Pin: version {{ docker_compose_version }}
+Pin-Priority: 1001
+
+Package: docker-buildx-plugin
+Pin: version {{ docker_buildx_version }}
+Pin-Priority: 1001
