@@ -5,7 +5,7 @@
 #
 # Build context is the repository root (see .dockerignore): the image also
 # needs ansible/requirements.yml.
-FROM python:3.14.10-slim-trixie
+FROM python:3.14.11-slim-trixie
 
 # git: pre-commit clones the hook repositories and lists the tracked files.
 # openssh-client: Ansible connects to hosts over ssh; ssh-keygen creates the
